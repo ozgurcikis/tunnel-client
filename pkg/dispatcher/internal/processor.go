@@ -107,7 +107,7 @@ func (p *mcpProcessor) postTunnelResponse(ctx context.Context, requestID types.R
 	started := time.Now()
 	tunnelServiceRequestID, err := p.tunnelResponder.PostResponse(ctx, requestID, response)
 	if method, ok := ctx.Value(rpcMethodPhaseKey{}).(string); ok && method != "" {
-		p.logger.InfoContext(ctx, "MCP phase timing",
+		p.logger.DebugContext(ctx, "MCP phase timing",
 			slog.String("phase", "post_response"),
 			slog.String("request_id", requestID.String()),
 			slog.String("rpc_method", method),
@@ -509,7 +509,7 @@ func (p *mcpProcessor) processJsonRpcCommand(ctx context.Context, logger *slog.L
 	// Establish MCP connection only for JSON-RPC commands.
 	connectStarted := time.Now()
 	conn, err := channelCfg.transport.Connect(ctx)
-	logger.InfoContext(ctx, "MCP phase timing",
+	logger.DebugContext(ctx, "MCP phase timing",
 		slog.String("phase", "transport_connect"),
 		slog.String("request_id", requestID.String()),
 		slog.String("rpc_method", req.Method),
